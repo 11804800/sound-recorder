@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FaDownload, FaPause, FaPlay, FaVolumeDown, FaVolumeMute, FaVolumeUp } from "react-icons/fa"
+import { FaDownload, FaPause, FaPlay, FaTrash, FaVolumeDown, FaVolumeMute, FaVolumeUp } from "react-icons/fa"
 import WaveSurfer from "wavesurfer.js";
 
 
@@ -25,7 +25,7 @@ function formatTime(seconds: any) {
 
 
 
-function AudioPlayer({ audioFile }: any) {
+function AudioPlayer({ audioFile, setAudio, setStartRec }: any) {
 
     const waveformRef = useRef<any>(null);
     const wavesurfRef = useRef<any>(null);
@@ -89,31 +89,36 @@ function AudioPlayer({ audioFile }: any) {
     }
 
     return (
-        <div className="px-4 py-4 rounded-md shadow-2xl border border-zinc-200 bg-white flex flex-col md:flex-row gap-2 items-center">
-            <div className="px-2 w-[300px] md:w-[220px]" ref={waveformRef}>
-            </div>
-            <div className="flex gap-2 items-center">
-                <button onClick={HandlePlay} className=" hover:bg-zinc-200 active:bg-transparent p-2 rounded-full">
-                    {
-                        !playing ? <FaPlay /> : <FaPause />
-                    }
-                </button>
-                <div>
-                    <span>
-                        {formatTime(duration)}/{formatTime(currentTime)}
-                    </span>
+        <div className="flex flex-col gap-2 justify-center items-center">
+            <div className="px-4 py-4 rounded-md shadow-md border border-zinc-200 bg-white flex flex-col md:flex-row gap-2 items-center">
+                <div className="px-2 w-[300px] md:w-[220px]" ref={waveformRef}>
                 </div>
-                <button onClick={handleVolumeMute} className={`${muted ? "text-black" : "text-zinc-400"} hover:bg-zinc-200 active:bg-transparent p-2 rounded-full`}>
-                    <FaVolumeMute />
-                </button>
-                <button onClick={handleVolumeDown} className="hover:bg-zinc-200 active:bg-transparent p-2 rounded-full">
-                    <FaVolumeDown />
-                </button>
-                <button onClick={handleVolumeUp} className="hover:bg-zinc-200 active:bg-transparent p-2 rounded-full">
-                    <FaVolumeUp />
-                </button>
-                <button onClick={Download} className="hover:bg-zinc-200 active:bg-transparent p-2 rounded-full"><FaDownload /></button>
+                <div className="flex gap-2 items-center">
+                    <button onClick={HandlePlay} className=" hover:bg-zinc-200 active:bg-transparent p-2 rounded-full">
+                        {
+                            !playing ? <FaPlay /> : <FaPause />
+                        }
+                    </button>
+                    <div>
+                        <span>
+                            {formatTime(duration)}/{formatTime(currentTime)}
+                        </span>
+                    </div>
+                    <button onClick={handleVolumeMute} className={`${muted ? "text-black" : "text-zinc-400"} hover:bg-zinc-200 active:bg-transparent p-2 rounded-full`}>
+                        <FaVolumeMute />
+                    </button>
+                    <button onClick={handleVolumeDown} className="hover:bg-zinc-200 active:bg-transparent p-2 rounded-full">
+                        <FaVolumeDown />
+                    </button>
+                    <button onClick={handleVolumeUp} className="hover:bg-zinc-200 active:bg-transparent p-2 rounded-full">
+                        <FaVolumeUp />
+                    </button>
+                    <button onClick={Download} className="hover:bg-zinc-200 active:bg-transparent p-2 rounded-full"><FaDownload /></button>
+                </div>
             </div>
+            <button onClick={() => { setStartRec(false); setAudio(null) }} className="bg-white shadow-md px-6 py-2 rounded-md">
+                <FaTrash />
+            </button>
         </div>
     )
 }
